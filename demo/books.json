@@ -1,0 +1,150 @@
+{
+  "shelves": [
+    {
+      "id": "novels",
+      "label": "Novels"
+    },
+    {
+      "id": "wisdom",
+      "label": "Old wisdom"
+    },
+    {
+      "id": "poetry",
+      "label": "Poetry"
+    }
+  ],
+  "books": [
+    {
+      "id": "crime",
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "year": "1866",
+      "shelf": "novels",
+      "pages": 671,
+      "cover": "demo/covers/crime.webp",
+      "color": "#5c1616",
+      "summary": "A poor student talks himself into a murder he believes is justified, then spends the rest of the book unable to live with it."
+    },
+    {
+      "id": "cristo",
+      "title": "The Count of Monte Cristo",
+      "author": "Alexandre Dumas",
+      "year": "1844",
+      "shelf": "novels",
+      "pages": 1276,
+      "cover": "demo/covers/cristo.webp",
+      "color": "#14233f",
+      "summary": "Betrayed on his wedding day and buried in a fortress, a sailor returns years later with a fortune and a very long memory."
+    },
+    {
+      "id": "moby",
+      "title": "Moby-Dick",
+      "author": "Herman Melville",
+      "year": "1851",
+      "shelf": "novels",
+      "pages": 635,
+      "cover": "demo/covers/moby.webp",
+      "color": "#0f3c46",
+      "summary": "A whaling captain chases the white whale that took his leg, and drags his whole crew into the obsession."
+    },
+    {
+      "id": "dorian",
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "year": "1890",
+      "shelf": "novels",
+      "pages": 254,
+      "cover": "demo/covers/dorian.webp",
+      "color": "#3f2645",
+      "summary": "A young man stays beautiful while his portrait, hidden in the attic, ages and rots with every sin."
+    },
+    {
+      "id": "hayy",
+      "title": "Hayy ibn Yaqzan",
+      "author": "Ibn Tufayl",
+      "year": "12th c.",
+      "shelf": "wisdom",
+      "pages": 160,
+      "cover": "demo/covers/hayy.webp",
+      "color": "#c8a368",
+      "summary": "A child raised alone on an island reasons his way, step by step, from what he sees to what he cannot see."
+    },
+    {
+      "id": "muqaddimah",
+      "title": "The Muqaddimah",
+      "author": "Ibn Khaldun",
+      "year": "1377",
+      "shelf": "wisdom",
+      "pages": 512,
+      "cover": "demo/covers/muqaddimah.webp",
+      "color": "#7d4527",
+      "summary": "A historian stops to ask why dynasties rise and fall, and writes one of the first studies of how societies work."
+    },
+    {
+      "id": "kalila",
+      "title": "Kalila and Dimna",
+      "author": "Ibn al-Muqaffa'",
+      "year": "8th c.",
+      "shelf": "wisdom",
+      "pages": 300,
+      "cover": "demo/covers/kalila.webp",
+      "color": "#22492f",
+      "summary": "Two jackals at a lion's court trade fables about friendship, ambition and betrayal, one story nested inside another."
+    },
+    {
+      "id": "meditations",
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "year": "2nd c.",
+      "shelf": "wisdom",
+      "pages": 254,
+      "cover": "demo/covers/meditations.webp",
+      "color": "#6b675f",
+      "summary": "An emperor's private notebook: short reminders to himself about duty, anger, death and doing the next right thing."
+    },
+    {
+      "id": "leaves",
+      "title": "Leaves of Grass",
+      "author": "Walt Whitman",
+      "year": "1855",
+      "shelf": "poetry",
+      "pages": 456,
+      "cover": "demo/covers/leaves.webp",
+      "color": "#525d27",
+      "summary": "Long, open lines that try to hold everything at once: bodies, cities, work, the dead and the living."
+    },
+    {
+      "id": "fleurs",
+      "title": "Les Fleurs du mal",
+      "author": "Charles Baudelaire",
+      "year": "1857",
+      "shelf": "poetry",
+      "pages": 288,
+      "cover": "demo/covers/fleurs.webp",
+      "color": "#151316",
+      "summary": "Poems of Paris, boredom and beauty found in ugly places, written by someone who could not stop looking."
+    },
+    {
+      "id": "rubaiyat",
+      "title": "The Rubáiyát",
+      "author": "Omar Khayyam",
+      "year": "1859 tr.",
+      "shelf": "poetry",
+      "pages": 112,
+      "cover": "demo/covers/rubaiyat.webp",
+      "color": "#2a2a5c",
+      "summary": "Four-line poems on how short life is and how little we know, translated into English by Edward FitzGerald."
+    },
+    {
+      "id": "gitanjali",
+      "title": "Gitanjali",
+      "author": "Rabindranath Tagore",
+      "year": "1910",
+      "shelf": "poetry",
+      "pages": 104,
+      "cover": "demo/covers/gitanjali.webp",
+      "color": "#d0861c",
+      "summary": "Song offerings: quiet prose poems addressed to a presence the poet keeps looking for in ordinary things."
+    }
+  ]
+}

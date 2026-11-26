@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>majhul bookshelf</title>
+<meta name="description" content="A 3D bookshelf in plain CSS and JavaScript. Covers face you; pick a book and it comes off the shelf.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/bookshelf.css">
+<style>
+/* VOICE: quiet, nocturnal, a little secretive — the majhul site at night.
+   IDEA: a real shelf in a dark room; the books are the only lit things.
+   PICTURE: the shelves themselves, three of them, filling the first screen.
+   COLOUR and TYPE: ink night #0b0c11, mist greys, one red #FF2400 for edges and focus; IBM Plex Sans, Plex Mono for code.
+   LAYOUT: a short head, then the shelves full width, then how to use it, then a quiet footer. */
+:root { color-scheme: dark; --bg: #0b0c11; --ink: #ece9e2; --muted: #9c9aa3; --line: rgba(255, 255, 255, .1); --red: #FF2400; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); font: 16px/1.55 "IBM Plex Sans", system-ui, sans-serif; overflow-x: clip; min-height: 100vh;
+  background:
+    radial-gradient(60vw 40vh at 15% 8%, rgba(120, 125, 145, .16), transparent 70%),
+    radial-gradient(50vw 50vh at 90% 40%, rgba(110, 30, 30, .14), transparent 70%),
+    radial-gradient(70vw 50vh at 50% 110%, rgba(90, 95, 115, .18), transparent 70%),
+    var(--bg); }
+body::before { content: ""; position: fixed; inset: -50%; z-index: -1; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(5vw, 16px); }
+header.wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: clamp(28px, 5vw, 56px); padding-bottom: 8px; }
+.brand { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+.brand b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
+h1 { margin: 0; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.lede { margin: 10px 0 0; max-width: 46ch; color: var(--muted); font-size: 16px; }
+.links { display: flex; gap: 10px; flex-wrap: wrap; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.links a:hover { border-color: rgba(255, 255, 255, .35); }
+.links a:focus-visible, .copy:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+main.wrap { padding-top: clamp(20px, 3vw, 36px); }
+.hint { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+.hint .touch { display: none; }
+@media (hover: none) { .hint .pc { display: none; } .hint .touch { display: inline; } }
+.use { margin-top: clamp(24px, 4vw, 48px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px; }
+.use h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+.use p { margin: 0 0 10px; color: var(--muted); max-width: 52ch; }
+.code { position: relative; }
+pre { margin: 0; padding: 18px 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: rgba(5, 6, 9, .7);
+  font: 13px/1.6 "IBM Plex Mono", ui-monospace, monospace; color: #d9d6cf; }
+.copy { position: absolute; top: 8px; right: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: #14151b; color: var(--ink); font: 13px "IBM Plex Sans", sans-serif; cursor: pointer; }
+footer.wrap { padding-top: 36px; padding-bottom: 40px; color: var(--muted); font-size: 13px; }
+@media (max-width: 700px) { .use { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 36px; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div>
+    <p class="brand"><b>majhul</b> / open source</p>
+    <h1>bookshelf</h1>
+    <p class="lede">A 3D bookshelf in plain CSS and JavaScript. The covers face you; pick a book and it comes off the shelf.</p>
+  </div>
+  <nav class="links" aria-label="Project">
+    <a href="https://github.com/goldenarabesque/majhul-bookshelf">Source on GitHub</a>
+    <a href="https://majhul.xyz">majhul.xyz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="hint"><span class="pc">Click a book. Arrow keys move along a shelf, Esc puts it back.</span><span class="touch">Tap a book. Swipe a shelf to see the rest.</span></p>
+  <div id="shelf"></div>
+
+  <section class="use">
+    <div>
+      <h2>Use it</h2>
+      <p>Two files, no dependency, no build. Give it your books; each shelf groups the books that name it.</p>
+      <p>Covers face you. The spine is drawn black with a red edge, the back takes the cover's colour, and the summary only shows when someone picks the book.</p>
+    </div>
+    <div class="code">
+      <button class="copy" type="button">Copy</button>
+<pre id="snippet">&lt;link rel="stylesheet" href="bookshelf.css"&gt;
+&lt;div id="shelf"&gt;&lt;/div&gt;
+&lt;script src="bookshelf.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  Bookshelf.mount(document.getElementById('shelf'), {
+    shelves: [{ id: 'novels', label: 'Novels' }],
+    books: [{
+      id: 'crime', shelf: 'novels',
+      title: 'Crime and Punishment', author: 'Fyodor Dostoevsky',
+      year: '1866', pages: 671, cover: 'covers/crime.webp',
+      summary: 'A poor student talks himself into a murder…'
+    }]
+  });
+&lt;/script&gt;</pre>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Sample covers drawn for this demo; every title shown is in the public domain. MIT licence.</footer>
+
+<script src="src/bookshelf.js"></script>
+<script>
+{
+  const mount = (data) => Bookshelf.mount(document.getElementById('shelf'), data);
+  if (window.BOOKS) mount(window.BOOKS);
+  else fetch('demo/books.json').then(r => r.json()).then(mount);
+  const copy = document.querySelector('.copy');
+  copy.addEventListener('click', () => {
+    const t = document.getElementById('snippet').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+      () => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); },
+      () => { copy.textContent = 'Select the code to copy it'; });
+  });
+}
+</script>
+</body>
+</html>
