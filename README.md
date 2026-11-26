@@ -1,19 +1,26 @@
 # majhul bookshelf
 
-![A book pulled off the shelf, showing its black spine with a red edge, next to its summary](demo/preview.png)
+![A book comes off the shelf, shows its black spine with a red edge, turns over and goes back](demo/demo.gif)
 
 A 3D bookshelf in plain CSS and JavaScript. No dependency, no build step.
 
 The covers face you. Pick a book and it comes off the shelf and turns, showing a black spine with a red edge; the summary opens beside it. Turn it over and its back is painted in the cover's own colour.
 
-**Demo:** https://goldenarabesque.github.io/majhul-bookshelf/ — made for [majhul.xyz](https://majhul.xyz).
+**[Try the demo](https://goldenarabesque.github.io/majhul-bookshelf/)** — made for [majhul.xyz](https://majhul.xyz).
 
 ## Use it
 
+Nothing to install: load the two files from jsDelivr,
+
 ```html
-<link rel="stylesheet" href="src/bookshelf.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/goldenarabesque/majhul-bookshelf@v1.0.0/src/bookshelf.css">
+<script src="https://cdn.jsdelivr.net/gh/goldenarabesque/majhul-bookshelf@v1.0.0/src/bookshelf.js"></script>
+```
+
+or copy `src/bookshelf.css` and `src/bookshelf.js` into your project. Then:
+
+```html
 <div id="shelf"></div>
-<script src="src/bookshelf.js"></script>
 <script>
   Bookshelf.mount(document.getElementById('shelf'), {
     shelves: [{ id: 'novels', label: 'Novels' }],
