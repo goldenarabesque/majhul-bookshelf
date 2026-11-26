@@ -13,8 +13,8 @@ The covers face you. Pick a book and it comes off the shelf and turns, showing a
 Nothing to install: load the two files from jsDelivr,
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/goldenarabesque/majhul-bookshelf@v1.0.0/src/bookshelf.css">
-<script src="https://cdn.jsdelivr.net/gh/goldenarabesque/majhul-bookshelf@v1.0.0/src/bookshelf.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/goldenarabesque/majhul-bookshelf@main/src/bookshelf.css">
+<script src="https://cdn.jsdelivr.net/gh/goldenarabesque/majhul-bookshelf@main/src/bookshelf.js"></script>
 ```
 
 or copy `src/bookshelf.css` and `src/bookshelf.js` into your project. Then:
